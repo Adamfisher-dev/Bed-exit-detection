@@ -1,3 +1,12 @@
+"""
+ble_test.py tests the BLE link to arduino on its own without the camera
+
+This test scans for "BedUnit", connects, sends one alert and waits 30 seconds for 'staff' to press the 
+acknowledge button.
+
+I used this to check BLE works on the jetson, then tested it inside docker, before adding it to main.py
+ble_test.py is not used by main.py
+"""
 import asyncio
 from bleak import BleakScanner, BleakClient
 

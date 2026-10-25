@@ -2,7 +2,6 @@ import json
 import numpy as np
 import cv2
 
-# Keypoint numbers (COCO format used by YOLOv8-pose)
 L_SHOULDER, R_SHOULDER = 5, 6
 L_HIP, R_HIP = 11, 12
 L_KNEE, R_KNEE = 13, 14
@@ -23,7 +22,6 @@ def distance_inside_bed(point, bed):
 
 
 def best_point(kp, conf, left, right, min_conf=0.5):
-    # Use both sides if visible, one side if only one is, None if neither
     l_ok = conf[left] > min_conf
     r_ok = conf[right] > min_conf
     if l_ok and r_ok:

@@ -1,3 +1,14 @@
+"""
+capture_frame.py - This takes a photo using the camera and gives me a .jpg file which shows a grid with coordinates, 
+which i can then use to mark out my bed zone. I then take the chosen coordinates and update bed_zone.json. 
+This comes in handy if the camera moves or the system moves to a new environment.
+
+capture_frame.py is not used in main.py
+
+Development note: initial structure generated with Claude (Anthropic),
+then rebuilt, commented, tested and debugged by me on the Jetson.
+"""
+
 import cv2
 
 cap = cv2.VideoCapture(0)

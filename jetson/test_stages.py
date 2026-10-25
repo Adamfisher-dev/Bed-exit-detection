@@ -1,3 +1,13 @@
+""" 
+test_stages.py - tests stage detection on its own without bluetooth
+
+It runs YOLO on the webcam and prints the stage (lying, sitting, edge, out of bed), torso ratio 
+and hip distance for each frame
+
+TUsed for test 1 (stage accuracy) and 2 (false alarms)
+Not used by main.py
+"""
+
 from ultralytics import YOLO
 from stages import load_bed_zone, classify_stage
  

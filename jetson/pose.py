@@ -1,3 +1,11 @@
+""" 
+pose.py is the first test of YOLOv8N-pose on the jetson
+it prints the 17 body keypoints from the webcam to check the model works
+before writing the stage rules in stages.py
+
+this wont be used by main.py
+"""
+
 from ultralytics import YOLO
 
 model = YOLO("yolov8n-pose.engine")

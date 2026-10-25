@@ -9,15 +9,17 @@ from bleak import BleakScanner, BleakClient
 from ultralytics import YOLO
 from stages import load_bed_zone, classify_stage
 
-# Run from inside the jetson folder, inside the container:
-#   pip install bleak
-#   python main.py
+"""
+Run from inside the jetson folder, inside the container:
+pip install bleak
+python main.py
+"""
 
 ALERT_UUID = "19b10001-e8f2-537e-4f6c-d104768a1214"
 BUTTON_UUID = "19b10002-e8f2-537e-4f6c-d104768a1214"
 
-STABLE_FRAMES = 15                     # frames a stage must last before we accept it
-ALERT_STAGES = {"edge", "out_of_bed"}  # stages that set off the bedside alarm
+STABLE_FRAMES = 15                     
+ALERT_STAGES = {"edge", "out_of_bed"} 
 LOG_FILE = "../analysis/events.csv"
 
 
@@ -90,11 +92,11 @@ def main():
     bed = load_bed_zone("bed_zone.json")
     unit = BedUnit()
 
-    current_stage = None   # the accepted (debounced) stage
-    candidate = None       # the stage we're currently counting
+    current_stage = None   
+    candidate = None       
     count = 0
-    alarm_active = False   # alarm is currently going off on the bedside unit
-    silenced = False       # staff acknowledged; stay quiet until they're back in bed
+    alarm_active = False   
+    silenced = False       
     alert_time = None
 
     print("Running - press Ctrl+C to stop")
@@ -115,7 +117,7 @@ def main():
                 candidate = stage
                 count = 1
 
-            # Debouncing: only accept a new stage once it has lasted STABLE_FRAMES
+            # Debouncing: only accept a new stage once it has lasted stable_frames
             if count >= STABLE_FRAMES and stage != current_stage:
                 print(f"Stage: {current_stage} -> {stage}")
                 log_event("stage_change", stage)
@@ -126,7 +128,7 @@ def main():
                 elif unit.client is None:
                     print("Bed exit detected but bedside unit not connected - will send when it is")
 
-        # Send the alert while they're out of bed, as soon as the bedside unit is connected
+        # this sends the alert while they're out of bed, as soon as the bedside unit is connected
         if current_stage in ALERT_STAGES and not alarm_active and not silenced and unit.client is not None:
             unit.acknowledged.clear()
             if unit.send(1):
