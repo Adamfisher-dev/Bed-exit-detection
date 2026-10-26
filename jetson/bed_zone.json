@@ -1,8 +1,3 @@
-"""
-bed_zone.json - Here I update the new points making the bed zone for the stages to work correctly
-"""
-
-
 {
   "corners": [[0, 50], [50, 0], [250, 0], [600, 150], [450, 400], [0, 180]],
   "exit_side": "near"
