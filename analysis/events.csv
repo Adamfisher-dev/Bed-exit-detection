@@ -379,3 +379,10 @@ timestamp,event,stage,detail
 2026-10-27T01:20:10,alert,edge,delivered
 2026-10-27T01:20:15,acknowledged,edge,4.7
 2026-10-27T01:21:02,stage_change,out_of_bed,
+2026-10-29T00:37:08,stage_change,out_of_bed,
+2026-10-29T00:37:08,alert,out_of_bed,delivered
+2026-10-29T00:37:10,acknowledged,out_of_bed,1.9
+2026-10-29T00:38:59,stage_change,lying,
+2026-10-29T00:39:01,stage_change,out_of_bed,
+2026-10-29T00:39:01,alert,out_of_bed,delivered
+2026-10-29T00:39:10,acknowledged,out_of_bed,8.6
