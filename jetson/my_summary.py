@@ -1,8 +1,12 @@
 import csv
+import datetime
+from datetime import date 
 
 alerts = 0 
 acknowledged = 0
+average = 0
 response = []
+
 
 with open("/app/analysis/events.csv") as f:
     reader = csv.DictReader(f)
@@ -23,5 +27,8 @@ if response:
     average = sum(response) / len(response)
     print(f"Average response time: {round(average, 1)}s")
 
-        
+with open("/app/analysis/nightly_summary.csv", "a" ) as f:
+    writer = csv.writer(f)
+    writer.writerow([date.today(), alerts, acknowledged, unacknowledged, average])
+      
  
