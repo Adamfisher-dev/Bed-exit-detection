@@ -1,16 +1,21 @@
 import csv
 import datetime
-from datetime import date 
+from datetime import date, datetime, timedelta
 
 alerts = 0 
 acknowledged = 0
 average = 0
 response = []
-
+now = datetime.now()
+twelve_hour= timedelta(hours=12)
+cut_off = now - twelve_hour
 
 with open("/app/analysis/events.csv") as f:
     reader = csv.DictReader(f)
     for row in reader:
+        row_time = datetime.fromisoformat(row["timestamp"])
+        if row_time < cut_off:
+            continue
         if row["event"] == "alert":
             alerts += 1
         elif row["event"] == "acknowledged":
@@ -31,4 +36,5 @@ with open("/app/analysis/nightly_summary.csv", "a" ) as f:
     writer = csv.writer(f)
     writer.writerow([date.today(), alerts, acknowledged, unacknowledged, average])
       
- 
+
+    
