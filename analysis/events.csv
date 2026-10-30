@@ -428,3 +428,13 @@ timestamp,event,stage,detail
 2026-10-30T17:07:10,stage_change,out_of_bed,
 2026-10-30T17:07:10,alert,out_of_bed,delivered
 2026-10-30T17:07:17,acknowledged,out_of_bed,7.0
+2026-10-30T17:31:03,stage_change,out_of_bed,
+2026-10-30T17:31:03,alert,out_of_bed,delivered
+2026-10-30T17:31:10,acknowledged,out_of_bed,6.7
+2026-10-30T17:31:38,stage_change,sitting,
+2026-10-30T17:31:41,stage_change,out_of_bed,
+2026-10-30T17:31:41,alert,out_of_bed,delivered
+2026-10-30T17:31:47,acknowledged,out_of_bed,5.6
+2026-10-30T17:33:49,stage_change,out_of_bed,
+2026-10-30T17:33:49,alert,out_of_bed,delivered
+2026-10-30T17:33:53,acknowledged,out_of_bed,3.8

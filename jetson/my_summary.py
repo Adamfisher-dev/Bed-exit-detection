@@ -1,6 +1,8 @@
 import csv
-import datetime
-from datetime import date, datetime, timedelta
+import os
+import requests
+from datetime import date,datetime, timedelta
+summary_key = os.environ.get("THINGSPEAK_SUMMARY_KEY")
 
 alerts = 0 
 acknowledged = 0
@@ -36,5 +38,12 @@ with open("/app/analysis/nightly_summary.csv", "a" ) as f:
     writer = csv.writer(f)
     writer.writerow([date.today(), alerts, acknowledged, unacknowledged, average])
       
-
-    
+r = requests.post("https://api.thingspeak.com/update", data={"api_key": summary_key,
+                                                             "field1": alerts,
+                                                             "field2": acknowledged,
+                                                             "field3": unacknowledged,
+                                                             "field4": average}, timeout=5)
+if r.text == "0":
+    print("rejected")
+else:
+    print("Uploaded")
