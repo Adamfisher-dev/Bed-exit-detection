@@ -47,7 +47,7 @@ async def ble_connect():
                 while client.is_connected:
                     await asyncio.sleep(1)
         except Exception as e:
-            print("[BLE] Error:", e)
+            print("BLE Error:", e)
 
         ble_client = None
         print("[BLE] Disconnected, reconnecting...")
@@ -58,7 +58,7 @@ def ble_thread():
     asyncio.set_event_loop(ble_loop)
     ble_loop.run_until_complete(ble_connect())
 
-
+#returns true or dalse so the main loop will know if the alert actually got there
 def send_to_arduino(value):
     if ble_client == None:
         print("[BLE] Not connected - alert not delivered")
@@ -74,7 +74,7 @@ def send_to_arduino(value):
         print("[BLE] Send failed:", e)
         return False
 
-
+#dont send straight away
 def send_to_cloud(alert=None, ack=None, response_time=None, confidence=None):
     if THINGSPEAK_KEY == None or THINGSPEAK_KEY == "":
         return
@@ -90,7 +90,7 @@ def send_to_cloud(alert=None, ack=None, response_time=None, confidence=None):
         fields["field4"] = confidence
     cloud_queue.append(fields)
 
-
+#sends one update at a time and runs in the background
 def cloud_thread():
     while True:
         if len(cloud_queue) == 0:
@@ -112,7 +112,7 @@ def cloud_thread():
 
         time.sleep(THINGSPEAK_GAP)
 
-
+# saves every event to a .csv so theres a record even without internet
 def log_event(event, stage, detail=""):
     folder = os.path.dirname(LOG_FILE)
     if not os.path.exists(folder):
@@ -135,6 +135,7 @@ def main():
     global ble_loop
     global button_pressed
 
+# used tensorRT version of the pose model to run faster on the JEtson
     print("Loading model...")
     model = YOLO("../yolov8n-pose.engine")
     bed = load_bed_zone("bed_zone.json")
@@ -176,7 +177,7 @@ def main():
                 total = total + c
             confidence = total / len(conf)
 
-        # print(stage)
+        # print stage
 
         if stage != None:
             if stage == new_stage:
